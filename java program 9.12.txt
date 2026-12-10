@@ -1,0 +1,193 @@
+//1. count odd num in interval range
+class Solution {
+    public int countOdds(int low, int high) {
+        return (high+1)/2-low/2;
+    }
+}
+
+
+//2. all amstrong num
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+        for (int i=10;i<=10000;i++) {
+            int temp=i,dig=0,sum=0; // Multiple declaration statemnt 
+            for (int j=temp;j>0;j=j/10) {// To calculate digits 
+                dig++;
+            }
+            temp=i;
+             // Armstrong number logic 
+            for (int k=temp;k>=0;k=k/10) {
+                int digit=k%10;
+                int pow=1;
+                for (int m=1;m<dig;m++) {
+                    pow=pow*dig;
+                }
+                sum=sum+pow;
+            }
+            if (sum==i)
+                System.out.println (i+"");
+        }
+    }
+}
+
+
+//3. emoji
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+            System.out.print ("\uD83D\uDE18");
+    }
+}
+
+
+//4. add digit
+class Solution {
+    public int addDigits(int num) {
+        while (num>=10) {
+            int sum=0;
+            while(num>0) {
+                sum=sum+(num%10);
+                num/=10;
+            }
+            num=sum;
+        }
+        return num;
+    }
+}
+
+
+
+//call by value
+class Swap
+{
+void method(int a,int b) // Parameterized method
+{
+int temp=a;
+a=b;
+b=temp;
+}
+}
+class Main1
+{
+public static void main(String args[]) // Entry point
+{
+Swap s=new Swap();
+int a=10;
+int b=5;
+s.method(a,b);
+System.out.println("a is : " + a);
+System.out.println("b is : " + b);
+}
+}
+
+
+//pattern
+import java.util.Scanner;
+class Main {
+    public static void main (String args[]) {
+        Scanner sc = new Scanner (System.in);
+        System.out.print ("Enter No : ");
+        int no=sc.nextInt();
+        for (int i=1;i<=no;i++) {
+            for (int j=1;j<=i;j++) {
+                System.out.print (j+" ");
+            }
+            System.out.println();
+        }
+    }
+}
+Enter No : 5
+1 
+1 2 
+1 2 3 
+1 2 3 4 
+1 2 3 4 5 
+
+
+import java.util.Scanner;
+class Main {
+    public static void main (String args[]) {
+        Scanner sc = new Scanner (System.in);
+        System.out.print ("Enter No : ");
+        int no=sc.nextInt();
+        int a=1;
+        for (int i=1;i<=no;i++) {
+            for (int j=1;j<=i;j++) {
+                System.out.print (a++ +" ");
+            }
+            System.out.println();
+        }
+    }
+}
+Enter No : 5
+1 
+2 3 
+4 5 6 
+7 8 9 10 
+11 12 13 14 15 
+
+
+
+import java.util.Scanner;
+class Main {
+    public static void main (String args[]) {
+        Scanner sc = new Scanner (System.in);
+        System.out.print ("Enter No : ");
+        int no=sc.nextInt();
+        for (int i=1;i<=no;i++) {
+            for (int s=i;s<=no;s++) {
+                System.out.print (" ");
+            }
+            for (int j=1;j<=i;j++) {
+                System.out.print (j+" ");
+            }
+            System.out.println();
+        }
+    }
+}
+Enter No : 5
+     1 
+    1 2 
+   1 2 3 
+  1 2 3 4 
+ 1 2 3 4 5 
+
+
+
+import java.util.Scanner;
+class Main {
+    public static void main (String args[]) {
+        Scanner sc = new Scanner (System.in);
+        System.out.print ("Enter No : ");
+        int no=sc.nextInt();
+        for (int i=1;i<no;i++) {
+            for (int s=i;s<=no;s++) {
+                System.out.print (" ");
+            }
+            for (int j=1;j<=i;j++) {
+                System.out.print (j+" ");
+            }
+            System.out.println();
+        }
+        for (int i=no;i>=1;i--) {
+            for (int s=i;s<=no;s++) {
+                System.out.print (" ");
+            }
+            for (int j=1;j<=i;j++) {
+                System.out.print (j+" ");
+            }
+            System.out.println();
+        }
+    }
+}
+Enter No : 5
+     1 
+    1 2 
+   1 2 3 
+  1 2 3 4 
+ 1 2 3 4 5 
+  1 2 3 4 
+   1 2 3 
+    1 2 
+     1 
