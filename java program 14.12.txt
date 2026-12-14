@@ -1,0 +1,129 @@
+//Arraylist
+import java.util.Scanner;
+import java.util.ArrayList;
+public class main {
+    public static void main (String args[]) {
+        Scanner sc = new Scanner (System.in);
+        ArrayList lst = new ArrayList();
+        System.out.print ("Enter No : ");
+        int no = sc.nextInt();
+        for ( int i=1;i<=no;i++); {
+            System.out.print ("Enter Elements"+i+":");
+            lst.add(sc.next());
+        }
+        for (Object o:lst)
+            System.out.println (o.toString());
+    }
+}
+
+
+
+
+class Solution {
+    public boolean containsDuplicate(int[] nums) {
+        HashSet<Integer> lst = new HashSet<>();
+        for (int num:nums) {
+            if (lst.contains(num))
+            return true;
+            lst.add (num);
+        }
+        return false;
+    }
+}
+
+Input: nums = [1,2,3,1]
+
+
+
+import java.util.ArrayList;
+import java.util.Scanner;
+import java.util.List;
+import java.util.*;
+class Main{
+  public static void main(String args[]){
+    Scanner sc = new Scanner(System.in);
+       ArrayList<Integer> lst = new ArrayList<>();
+       System.out.println("enter no:");
+       int no = sc.nextInt();
+       sc.nextLine();
+       ArrayList<String> lst1 = new ArrayList<>();
+       for (int i = 1;i<=no;i++){
+       System.out.println("enter element"+i+";");
+       lst1.add(sc.nextLine());
+    }
+      System.out.println("students list:"+lst1);
+      System.out.println("enter name to remove:");
+      lst1.remove(sc.nextLine());
+      System.out.println("list after removed students:"+lst);
+      Collections.sort(lst1);
+      System.out.println("list after stored students:"+lst1);
+      Collections.reverse(lst1);
+      System.out.println("list after reversed students:"+ lst1);
+      System.out.println("total students:"+ lst1.size());
+      System.out.println("enter index to get :");
+      int idx=sc.nextInt();
+      System.out.println ("Searched Students : "+ lst.get(idx));
+  }
+}
+enter no:
+5
+enter element1;
+3
+enter element2;
+4
+enter element3;
+6
+enter element4;
+7
+enter element5;
+8
+students list:[3, 4, 6, 7, 8]
+enter name to remove:
+4
+list after removed students:[]
+list after stored students:[3, 6, 7, 8]
+list after reversed students:[8, 7, 6, 3]
+total students:4
+enter index to get :
+3
+
+Output: true
+
+Explanation:
+
+The element 1 occurs at the indices 0 and 3.
+
+
+import java.util.*;
+import java.util.Scanner;
+class Main{
+  public static void main(String args[]){
+    Scanner sc = new Scanner(System.in);
+        List<String>csbs=new ArrayList<>();
+        csbs.add ("Vaishu");
+        csbs.add ("Vidhya");
+        csbs.add ("Dhanu");
+        csbs.add ("Dhachu");
+
+        List<String>ece=new ArrayList<>();
+        ece.add ("Vaishu");
+        ece.add ("Vidhya");
+        ece.add ("Dhanu");
+        ece.add ("Dhachu");
+        
+        System.out.println ("CSBS List :"+csbs);
+        System.out.println ("ECE List :"+ece);
+        List<List<String>>dept=new ArrayList<>();
+        dept.add(csbs);
+        dept.add(ece);
+        System.out.println ("All List :"+dept);
+  }
+}      
+CSBS List :[Vaishu, Vidhya, Dhanu, Dhachu]
+ECE List :[Vaishu, Vidhya, Dhanu, Dhachu]
+All List :[[Vaishu, Vidhya, Dhanu, Dhachu], [Vaishu, Vidhya, Dhanu, Dhachu]]
+
+
+
+
+

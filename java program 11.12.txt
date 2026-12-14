@@ -1,0 +1,237 @@
+//Sum multiples
+class Solution {
+    public int sumOfMultiples(int n) {
+        int sum = 0;
+        for (int i=1;i<=n;i++) {
+            if (i%3==0 || i%5==0 || i%7==0) {
+                sum+=i;
+            }
+        }
+        return sum;
+    }
+}
+Input: n = 7
+Output: 21
+
+
+//subtract the product and sum of digits of an integer
+class Solution {
+    public int subtractProductAndSum(int n) {
+        int prod = 1;
+        int sum = 0;
+        while (n!=0) {
+            prod*=n%10;
+            sum+=n%10;
+            n/=10;
+        }
+        return prod - sum;
+    }
+}
+Input: n = 234
+Output: 15 
+Explanation: 
+Product of digits = 2 * 3 * 4 = 24 
+Sum of digits = 2 + 3 + 4 = 9 
+Result = 24 - 9 = 15
+
+
+//Spiral martix 
+import java.util.Scanner;
+public class Main {
+    public static void main (String[] args) {
+        Scanner sc = new Scanner (System.in);
+        System.out.print ("Enter No : ");
+        int n = sc.nextInt();
+        int matrix[][] = new int[n][n];
+        int r,c,num=1;
+        for (r=0;r<(n+1)/2;r++) {
+            for (c=r;c<n-r;c++) {
+                matrix[r][c] = num++;
+            }
+            for (c=r+1;c<n-r;c++) {
+                matrix[c][n-r-1] = num++;
+            }
+            for (c=n-r-2;c>=r;c--) {
+                matrix[n-r-1][c] = num++;
+            }
+            for (c=n-r-2;c>r;c--) {
+                matrix[c][r] = num++;
+            }
+        }
+        for (int i=0;i<n;i++) {
+            for (int j=0;j<n;j++) {
+                System.out.print (matrix[i][j]+"\t");
+            }
+            System.out.println ();
+        }
+    }
+}
+Enter No : 5
+1	2	3	4	5	
+16	17	18	19	6	
+15	24	25	20	7	
+14	23	22	21	8	
+13	12	11	10	9
+
+
+//
+import java.util.Scanner;
+public class Main {
+    public static void main (String[] args) {
+        Scanner sc = new Scanner (System.in);
+        System.out.print ("Enter No : ");
+        int n = sc.nextInt();
+        int matrix[][] = new int[n][n];
+        int r,c,num=1,pp=1;
+        for (r=0;r<(n+1)/2;r++) {
+            for (c=r;c<n-r;c++) {
+                matrix[r][c] = num++;
+            }
+            for (c=r+1;c<n-r;c++) {
+                matrix[c][n-r-1] = num++;
+            }
+            for (c=n-r-2;c>=r;c--) {
+                matrix[n-r-1][c] = num++;
+            }
+            for (c=n-r-2;c>r;c--) {
+                matrix[c][r] = num++;
+            }
+        }
+        System.out.println ("(0,0)");
+        for (int i=0;i<n;i++) {
+            for (int j=0;j<n;j++) {
+                if (matrix[i][j]%11==0)
+                    pp++;
+                System.out.println ("("+i+","+j+")");
+            }
+        }
+    System.out.println ("Total Powerpoints : "+pp);
+    for (int i=0;i<n;i++) {
+            for (int j=0;j<n;j++) {
+                System.out.print (matrix[i][j]+"\t");
+            }
+            System.out.println ();
+        }
+    }
+}
+Enter No : 2
+(0,0)
+(0,0)
+(0,1)
+(1,0)
+(1,1)
+Total Powerpoints : 1
+1	2	
+4	3	
+
+
+
+//Reverse String
+class Solution {
+    public void reverseString(char[] s) {
+        int left =0;
+        int right = s.length-1;
+        while (left<right) {
+            char temp = s[left];
+            s[left] = s[right];
+            s[right] = temp;
+            left++;
+            right--;
+        }
+    }
+}
+Input: s = ["h","e","l","l","o"]
+Output: ["o","l","l","e","h"]
+
+
+
+//length of the last word
+class Solution {
+    public int lengthOfLastWord(String s) {
+        int end = s.length() - 1;
+
+        while (end >= 0 && s.charAt(end) == ' ') {
+            end--;
+        }
+
+        int start = end;
+        while (start >= 0 && s.charAt(start) != ' ') {
+            start--;
+        }
+
+        return end - start;        
+    }
+}
+Input: s = "Hello World"
+Output: 5
+
+
+
+//String
+import java.util.Scanner; 
+class Main
+{
+public static void main(String args[])
+{  
+Scanner sc=new Scanner(System.in);   
+String ename="  Vaishnavi";
+String company="Zoho";
+String email="vaishu@zoho.com";
+String password="Java@123";
+String msg="Welcome to Zoho Corporation";
+String fileName="Resume.pdf";
+    System.out.println ("Length of Name : "+ename.length());
+    System.out.println ("Length of Name : "+ename.trim().length());
+    System.out.println ("Last char of Name : "+ename.charAt(ename.length()-1));
+    System.out.println ("Substring 1 : "+email.substring(7));
+    System.out.println ("Substring 2 : "+email.substring(7,11));
+    System.out.println ("Substring 3 : "+email.substring(7,email.length()));
+    System.out.println ("Starts with ? "+msg.startsWith("Wel"));
+    System.out.println ("Ends with ? "+fileName.endsWith("pdf"));
+    System.out.println ("----------String Comparison-----------");
+    System.out.println (password=="Java@123");
+    System.out.println (password.equals("Java@123"));
+    System.out.println (password.equals("java@123"));
+    System.out.println (password.equalsIgnoreCase("java@123"));
+    System.out.println (email.replace("Zoho","gmail"));
+    String ipaddress = "120.01.01.155";
+    System.out.println (ipaddress.replace(".","-"));
+    System.out.println (email.indexOf("@"));
+    System.out.println (msg.lastIndexOf("o"));
+    System.out.println (company.concat(" Pvt Ltd"));
+}
+}
+Length of Name : 11
+Length of Name : 9
+Last char of Name : i
+Substring 1 : zoho.com
+Substring 2 : zoho
+Substring 3 : zoho.com
+Starts with ? true
+Ends with ? true
+----------String Comparison-----------
+true
+true
+false
+true
+vaishu@zoho.com
+120-01-01-155
+6
+25
+Zoho Pvt Ltd
+
+
+//
+import java.util.Scanner; 
+class Main
+{
+public static void main(String args[])
+{  
+String company="Zoho";
+char ch[] = company.toCharArray();
+    for (char c:ch) {
+        System.out.print (c+"-");
+    }
+}
+}
+Z-o-h-o-
