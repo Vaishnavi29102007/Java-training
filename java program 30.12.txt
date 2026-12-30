@@ -1,0 +1,147 @@
+//Sum of natural numbers
+public class Main {
+    public static int sumNums(int n) {
+        if(n==0) return 0;
+        return n+sumNums(n-1);
+    }
+    public static void main (String args[]) {
+        System.out.println("Sum of Natural Numbers:"+sumNums(5));
+    }
+}
+
+Sum of Natural Numbers:15
+
+
+
+//Factorial value
+
+public class Main {
+    public static int fact(int n) {
+        if(n==0) return 1;
+        return n*fact(n-1);
+    }
+    public static void main (String args[]) {
+        System.out.println("Factorial Value:"+fact(5));
+    }
+}
+
+Factorial Value:120
+
+
+
+//Print num in descending order
+public class Main
+{
+    public static void print(int n)
+    {
+        if(n==0) return ; // base case
+        System.out.print(n + " ");
+        print(n-1); // recursive calls
+    }
+    public static void main(String[] args) // Entry point
+    {
+        print(10);
+    }
+}
+// Inner method start to execute First.
+
+
+10 9 8 7 6 5 4 3 2 1 
+
+
+
+//Decode String
+class Solution {
+    int idx = 0;
+
+    public String decode(String s) {
+        StringBuilder res = new StringBuilder();
+        while (idx < s.length() && s.charAt(idx) != ']') {
+            int cnt = 0;
+            char ch = s.charAt(idx);
+            if (Character.isDigit(ch)) {
+                cnt = 0;
+                while (idx < s.length() && Character.isDigit(s.charAt(idx))) {
+                    cnt = cnt * 10 + (s.charAt(idx) - '0');
+                    idx++;
+                }
+                idx++; // to ignore '['
+                String de = decode(s);
+                idx++; // to ignore ']'
+                for (int i = 0; i < cnt; i++) {
+                    res.append(de);
+                }
+            } else {
+                res.append(ch);
+                idx++;
+            }
+        }
+        return res.toString();
+    }
+
+    public String decodeString(String s) {
+        return decode(s);
+    }
+}
+
+Input: s = "3[a]2[bc]"
+Output: "aaabcbc"
+
+
+
+
+//Finding 3-Digit Even Numbers
+import java.util.TreeSet;
+
+class Solution {
+    TreeSet<Integer> set = new TreeSet<>();
+
+    void generate(int[] arr, int num, int cnt, int i, int j) {
+        if (cnt == 3) {
+            if (num % 2 == 0) {
+                set.add(num);
+            }
+            return;
+        }
+
+        for (int k = 0; k < arr.length; k++) {
+            if (cnt == 0 && arr[k] == 0) continue;        
+            if (cnt == 2 && arr[k] % 2 != 0) continue;    
+            if (cnt == 1 && k == i) continue;              
+            if (cnt == 2 && (k == i || k == j)) continue;   
+
+            if (cnt == 0) {
+                generate(arr, num * 10 + arr[k], cnt + 1, k, j);
+            } else if (cnt == 1) {
+                generate(arr, num * 10 + arr[k], cnt + 1, i, k);
+            } else {
+                generate(arr, num * 10 + arr[k], cnt + 1, i, j);
+            }
+        }
+    }
+
+    public int[] findEvenNumbers(int[] digits) {
+        set.clear();
+        generate(digits, 0, 0, -1, -1);
+        return set.stream().mapToInt(Integer::intValue).toArray();
+    }
+}
+
+Input: digits = [2,1,3,0]
+Output: [102,120,130,132,210,230,302,310,312,320]
+Explanation: All the possible integers that follow the requirements are in the output array. 
+Notice that there are no odd integers or integers with leading zeros.
+
+
+
+public class Main {
+    public static int power(int base,int exp) {
+       if(exp==0) return 1;
+        return base*power(base,exp-1);
+    }
+    public static void main (String args[]) {
+        System.out.println(power(2,4));
+    }
+}  
+
+16
